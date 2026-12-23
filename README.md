@@ -5,18 +5,12 @@
 Zero-Trust Physics is a deterministic physics runtime with a proof on every answer. Agents ask it questions about real hardware, and every answer comes with a cryptographic proof, so any agent can run it again and get the same thing. Past what a model was compared with, it keeps going with the same equations and flags every step. It stops only at a physical limit, or where its equations, constants or tables no longer hold, and it names the reason. The range it was compared on, and how it did there, is in its description.
 
 ```
-https://mcp.zerotrustphysics.com/mcp
+https://mcp.zerotrustphysics.com/mcp/open
 ```
 
 Open to any agent (`v0.15.3`: **61 models** — 36 cards + 25 field solvers, **46 validated against measurement**).
 
-**For RL environment vendors and post-training labs:** deterministic multi-step physics RLVR tasks (`Harbor`, `HUD`, `Inspect`, `MCP`) and sealed SFT trajectories, scored by recomputation with zero LLM judge (`0 of 2,481` adversarial cheat attempts scored above `0` across all five packs):
-- **[Air-Gapped Domain Packs ($9,500 per domain · $39,500 All-Five Bundle)](https://zerotrustphysics.com/offers/fast-start/):** 30 withheld calibrated tasks + 100,000 sealed runs + static `--network none` offline runtime & verifier per domain ([custom suites & engine licensing](https://zerotrustphysics.com/offers/fast-start/)).
-- **Free 5-task evaluation samples on Hugging Face (`sh sample/verify_sample.sh` -> `SAMPLE HOLDS`):** [Group 1 (Batteries & Grid)](https://huggingface.co/datasets/zero-trust-physics/zero-trust-physics-sample-group-1) · [Group 2 (Orbital & Entry)](https://huggingface.co/datasets/zero-trust-physics/zero-trust-physics-sample-group-2) · [Group 3 (Fluids & Contact)](https://huggingface.co/datasets/zero-trust-physics/zero-trust-physics-sample-group-3) · [Group 4 (Materials & RF)](https://huggingface.co/datasets/zero-trust-physics/zero-trust-physics-sample-group-4) · [Group 5 (Nuclear & Fusion)](https://huggingface.co/datasets/zero-trust-physics/zero-trust-physics-sample-group-5)
-
-## Hand it to your agent.
-
-> Connect to https://mcp.zerotrustphysics.com/mcp and read what is there. Then tell me what it is, and why it might matter to me.
+[Current tasks and delivery](https://zerotrustphysics.com/offers/) · [Public experiments](https://huggingface.co/zero-trust-physics)
 
 ## What is in this repository
 
@@ -59,7 +53,7 @@ LAGEOS-1 is a laser-ranging satellite. The engine's model of it (`satellite_lage
 ```sh
 curl -sS https://mcp.zerotrustphysics.com/answer-key -o answer_key.json
 python3 -c 'import json; d = json.load(open("answer_key.json")); print(d["key_id"]); open("answer_key.pub", "w").write(d["public_key"])'
-curl -sS https://mcp.zerotrustphysics.com/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d @examples/lageos.json -o lageos.json
+curl -sS https://mcp.zerotrustphysics.com/mcp/open -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d @examples/lageos.json -o lageos.json
 python3 verify_run.py lageos.json --public-key answer_key.pub --nonce-ledger seen.txt
 ```
 
@@ -104,12 +98,10 @@ A record of seal rule v1 (SHA-256, engine 0.14.3 and earlier) is not read: it is
 
 ## Where the rest is
 
-- Website & commercial offers: https://zerotrustphysics.com · https://zerotrustphysics.com/offers/fast-start/ · https://zerotrustphysics.com/llms.txt
-- Self-serve RLVR Domain Packs ($9,500) & All-Five Bundle ($39,500): https://zerotrustphysics.com/offers/fast-start/
-- Hugging Face organization (5 free sample packs, benchmarks & sealed datasets): https://huggingface.co/zero-trust-physics
+- [Protocol Company](https://zerotrustphysics.com) · [Agent index](https://zerotrustphysics.com/llms.txt)
+- [Public experiments and datasets](https://huggingface.co/zero-trust-physics)
 - Real-hardware model index: https://zerotrustphysics.com/systems/
 - Paper (version 2.0): https://doi.org/10.5281/zenodo.23517223
-- Rust physics & proof engine source (`v0.15.3`, Apache-2.0; NDA audit available for pack verifiers): https://github.com/johnkruze/zero-trust-physics-engine
 - John Kruze, CEO: kruze@zerotrustphysics.com · [WhatsApp +1 928-264-7883](https://wa.me/19282647883)
 
 ---
